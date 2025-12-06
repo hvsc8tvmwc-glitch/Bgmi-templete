@@ -1,0 +1,38 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class BgmiServerStructure {
+
+    // Simple model classes
+    static class Channel {
+        String icon;
+        String name;
+        boolean voice;
+
+        Channel(String icon, String name, boolean voice) {
+            this.icon = icon;
+            this.name = name;
+            this.voice = voice;
+        }
+
+        @Override
+        public String toString() {
+            return icon + "・" + name + (voice ? " (VC)" : "");
+        }
+    }
+
+    static class Category {
+        String icon;
+        String name;
+        List<Channel> channels = new ArrayList<>();
+
+        Category(String icon, String name, Channel... channels) {
+            this.icon = icon;
+            this.name = name;
+            this.channels.addAll(Arrays.asList(channels));
+        }
+
+        @Override
+        public String toString() {
+            StringBuild
